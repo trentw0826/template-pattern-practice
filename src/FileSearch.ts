@@ -1,7 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
+import Base from "./Base";
 
-class FileSearch {
+class FileSearch extends Base {
   private dirName: string;
   private fileRegExp: RegExp;
   private searchRegExp: RegExp;
@@ -16,14 +17,14 @@ class FileSearch {
       fileSearch = new FileSearch(
         process.argv[2],
         process.argv[3],
-        process.argv[4]
+        process.argv[4],
       );
     } else if (process.argv.length === 6 && process.argv[2].match("-r")) {
       fileSearch = new FileSearch(
         process.argv[3],
         process.argv[4],
         process.argv[5],
-        true
+        true,
       );
     } else {
       this.usage();
@@ -35,7 +36,7 @@ class FileSearch {
 
   private static usage(): void {
     console.log(
-      "USAGE: npx ts-node src/FileSearch.ts {-r} <dir> <file-pattern> <search-pattern>"
+      "USAGE: npx ts-node src/FileSearch.ts {-r} <dir> <file-pattern> <search-pattern>",
     );
   }
 
@@ -43,8 +44,9 @@ class FileSearch {
     dirName: string,
     filePattern: string,
     searchPattern: string,
-    recurse: boolean = false
+    recurse: boolean = false,
   ) {
+    super();
     this.dirName = dirName;
     this.fileRegExp = new RegExp(filePattern);
     this.searchRegExp = new RegExp(searchPattern);
@@ -98,7 +100,7 @@ class FileSearch {
       try {
         const fileContent: string = await fs.promises.readFile(
           filePath,
-          "utf-8"
+          "utf-8",
         );
         const lines: string[] = fileContent.split(/\r?\n/);
 

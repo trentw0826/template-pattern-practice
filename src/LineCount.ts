@@ -1,7 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
+import Base from "./Base";
 
-class LineCount {
+class LineCount extends Base {
   private dirName: string;
   private fileRegExp: RegExp;
   private recurse: boolean;
@@ -25,15 +26,16 @@ class LineCount {
 
   private static usage(): void {
     console.log(
-      "USAGE: npx ts-node src/LineCount.ts {-r} <dir> <file-pattern>"
+      "USAGE: npx ts-node src/LineCount.ts {-r} <dir> <file-pattern>",
     );
   }
 
   private constructor(
     dirName: string,
     filePattern: string,
-    recurse: boolean = false
+    recurse: boolean = false,
   ) {
+    super();
     this.dirName = dirName;
     this.fileRegExp = new RegExp(filePattern);
     this.recurse = recurse;
@@ -79,7 +81,7 @@ class LineCount {
       try {
         const fileContent: string = await fs.promises.readFile(
           filePath,
-          "utf-8"
+          "utf-8",
         );
 
         const lines: string[] = fileContent.split(/\r?\n/);

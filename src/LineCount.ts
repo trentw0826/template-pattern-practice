@@ -1,14 +1,6 @@
-import * as fs from "fs";
-import * as path from "path";
-import Base from "./Base";
+import LineMatcherBase from "./LineMatcherBase";
 
-class LineCount extends Base {
-  private dirName: string;
-  private fileRegExp: RegExp;
-  private recurse: boolean;
-
-  private totalLineCount: number = 0;
-
+class LineCount extends LineMatcherBase {
   public static main(): void {
     let lineCount: LineCount;
 
@@ -17,7 +9,7 @@ class LineCount extends Base {
     } else if (process.argv.length === 5 && process.argv[2].match("-r")) {
       lineCount = new LineCount(process.argv[3], process.argv[4], true);
     } else {
-      this.usage();
+      this.log_usage();
       return;
     }
 
@@ -29,64 +21,17 @@ class LineCount extends Base {
     filePattern: string,
     recurse: boolean = false,
   ) {
-    super();
-    this.dirName = dirName;
-    this.fileRegExp = new RegExp(filePattern);
-    this.recurse = recurse;
+    super(dirName, filePattern, recurse);
   }
 
-  private async run() {
-    await this.countLinesInDirectory(this.dirName);
-    console.log(`TOTAL: ${this.totalLineCount}`);
+  isCountableLine(line: string): boolean {
+    return true;
   }
 
-  private async countLinesInDirectory(filePath: string) {
-    if (this.isDirectory(filePath)) {
-      if (this.isReadable(filePath)) {
-        const files = fs.readdirSync(filePath);
-
-        for (let file of files) {
-          const fullPath = path.join(filePath, file);
-          if (this.isFile(fullPath)) {
-            if (this.isReadable(fullPath)) {
-              await this.countLinesInFile(fullPath);
-            } else {
-              console.log(`File ${fullPath} is unreadable`);
-            }
-          }
-        }
-
-        if (this.recurse) {
-          for (let file of files) {
-            const fullPath = path.join(filePath, file);
-            if (this.isDirectory(fullPath)) {
-              await this.countLinesInDirectory(fullPath);
-            }
-          }
-        }
-      }
-    }
-  }
-
-  private async countLinesInFile(filePath: string) {
-    if (this.fileRegExp.test(filePath)) {
-      let currentLineCount = 0;
-
-      try {
-        const fileContent: string = await fs.promises.readFile(
-          filePath,
-          "utf-8",
-        );
-
-        const lines: string[] = fileContent.split(/\r?\n/);
-        currentLineCount = lines.length;
-        this.totalLineCount += currentLineCount;
-      } catch (error) {
-        console.log(`File ${filePath} is unreadable`);
-      } finally {
-        console.log(`${currentLineCount} ${filePath}`);
-      }
-    }
+  static log_usage(): void {
+    console.log(
+      "USAGE: npx ts-node src/LineCount.ts {-r} <dir> <file-pattern>",
+    );
   }
 }
 

@@ -24,12 +24,6 @@ class LineCount extends Base {
     lineCount.run();
   }
 
-  private static usage(): void {
-    console.log(
-      "USAGE: npx ts-node src/LineCount.ts {-r} <dir> <file-pattern>",
-    );
-  }
-
   private constructor(
     dirName: string,
     filePattern: string,
@@ -92,31 +86,6 @@ class LineCount extends Base {
       } finally {
         console.log(`${currentLineCount} ${filePath}`);
       }
-    }
-  }
-
-  private isDirectory(path: string): boolean {
-    try {
-      return fs.statSync(path).isDirectory();
-    } catch (error) {
-      return false;
-    }
-  }
-
-  private isFile(path: string): boolean {
-    try {
-      return fs.statSync(path).isFile();
-    } catch (error) {
-      return false;
-    }
-  }
-
-  private isReadable(path: string): boolean {
-    try {
-      fs.accessSync(path, fs.constants.R_OK);
-      return true;
-    } catch (error) {
-      return false;
     }
   }
 }

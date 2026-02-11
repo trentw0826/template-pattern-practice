@@ -34,12 +34,6 @@ class FileSearch extends Base {
     fileSearch.run();
   }
 
-  private static usage(): void {
-    console.log(
-      "USAGE: npx ts-node src/FileSearch.ts {-r} <dir> <file-pattern> <search-pattern>",
-    );
-  }
-
   private constructor(
     dirName: string,
     filePattern: string,
@@ -122,31 +116,6 @@ class FileSearch extends Base {
           console.log(`MATCHES: ${currentMatchCount}`);
         }
       }
-    }
-  }
-
-  private isDirectory(path: string): boolean {
-    try {
-      return fs.statSync(path).isDirectory();
-    } catch (error) {
-      return false;
-    }
-  }
-
-  private isFile(path: string): boolean {
-    try {
-      return fs.statSync(path).isFile();
-    } catch (error) {
-      return false;
-    }
-  }
-
-  private isReadable(path: string): boolean {
-    try {
-      fs.accessSync(path, fs.constants.R_OK);
-      return true;
-    } catch (error) {
-      return false;
     }
   }
 

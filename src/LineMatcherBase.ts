@@ -2,8 +2,6 @@ import * as fs from "fs";
 import * as path from "path";
 
 abstract class LineMatcherBase {
-  private static defaultPattern = "^.*$";
-
   dirName: string;
   fileRegExp: RegExp;
   recurse: boolean;

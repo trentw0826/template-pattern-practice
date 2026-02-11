@@ -7,10 +7,6 @@ abstract class LineMatcherBase {
   recurse: boolean;
   totalMatches: number;
 
-  static log_usage(): void {
-    throw new Error("Method not implemented! Use derived class");
-  }
-
   constructor(dirName: string, filePattern: string, recurse: boolean = false) {
     this.dirName = dirName;
     this.fileRegExp = new RegExp(filePattern);
@@ -22,10 +18,10 @@ abstract class LineMatcherBase {
 
   async run() {
     await this.searchDirectory(this.dirName);
-    this.log_matches();
+    this.logMatches();
   }
 
-  async searchDirectory(filePath: string) {
+  protected async searchDirectory(filePath: string) {
     if (!this.isDirectory(filePath)) {
       this.nonDirectory(filePath);
       return;
@@ -59,7 +55,7 @@ abstract class LineMatcherBase {
     }
   }
 
-  async countValidLinesInFile(filePath: string) {
+  protected async countValidLinesInFile(filePath: string) {
     if (!this.fileRegExp.test(filePath)) {
       return;
     }
@@ -90,7 +86,7 @@ abstract class LineMatcherBase {
     }
   }
 
-  isDirectory(path: string): boolean {
+  protected isDirectory(path: string): boolean {
     try {
       return fs.statSync(path).isDirectory();
     } catch (error) {
@@ -98,7 +94,7 @@ abstract class LineMatcherBase {
     }
   }
 
-  isFile(path: string): boolean {
+  protected isFile(path: string): boolean {
     try {
       return fs.statSync(path).isFile();
     } catch (error) {
@@ -106,7 +102,7 @@ abstract class LineMatcherBase {
     }
   }
 
-  isReadable(path: string): boolean {
+  protected isReadable(path: string): boolean {
     try {
       fs.accessSync(path, fs.constants.R_OK);
       return true;
@@ -127,7 +123,7 @@ abstract class LineMatcherBase {
     console.log(`File ${fileName} is unreadable`);
   }
 
-  private log_matches(): void {
+  private logMatches(): void {
     console.log(`TOTAL MATCHES: ${this.totalMatches}`);
   }
 }
